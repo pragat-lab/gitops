@@ -1,0 +1,10 @@
+# Argo CD Helm values: only what differs from the chart defaults.
+# Chart: argo/argo-cd 10.20.14 (Argo CD v3.6.7)
+
+# No SSO yet: log in with the built-in admin. Turn on later with GitHub OIDC.
+dex:
+  enabled: false
+
+# No Slack/email alerts yet.
+notifications:
+  enabled: false
