@@ -1,0 +1,19 @@
+# Rules for cluster infrastructure (Argo CD, later MetalLB, cert-manager...).
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata:
+  name: platform
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  description: Cluster infrastructure
+  sourceRepos:
+    - https://github.com/pragat-lab/gitops.git
+    - https://argoproj.github.io/argo-helm
+  destinations:
+    - server: https://kubernetes.default.svc
+      namespace: "*"
+  clusterResourceWhitelist:
+    - group: "*"
+      kind: "*"
